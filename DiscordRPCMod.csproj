@@ -1,0 +1,376 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- ========== CHANGE THIS TO YOUR GAME INSTALL DIRECTORY ========== -->
+    <GameDir>H:\factorial-omega-win-64-0.95.16</GameDir>
+    <!-- ================================================================ -->
+
+    <TargetFramework>net6.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <AppendTargetFrameworkToOutputPath>False</AppendTargetFrameworkToOutputPath>
+
+    <Il2CppAssemblies>$(GameDir)\MelonLoader\Il2CppAssemblies</Il2CppAssemblies>
+    <MelonLoaderNet6>$(GameDir)\MelonLoader\net6</MelonLoaderNet6>
+    <ModsDir>$(GameDir)\Mods</ModsDir>
+    <GameExe>My Dystopian Robot Girlfriend.exe</GameExe>
+
+    <StartAction>Program</StartAction>
+    <StartProgram>$([System.IO.Path]::GetFullPath('$(GameDir)\$(GameExe)'))</StartProgram>
+  </PropertyGroup>
+
+  <!-- MelonLoader framework references -->
+  <ItemGroup>
+    <Reference Include="AdvancedBuilderRuntime">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\AdvancedBuilderRuntime.dll</HintPath>
+    </Reference>
+    <Reference Include="AGUI.NET">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\AGUI.NET.dll</HintPath>
+    </Reference>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\Assembly-CSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="AttributesSamples">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\AttributesSamples.dll</HintPath>
+    </Reference>
+    <Reference Include="AutoTranslateUI">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\AutoTranslateUI.dll</HintPath>
+    </Reference>
+    <Reference Include="CFXRDemo">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\CFXRDemo.dll</HintPath>
+    </Reference>
+    <Reference Include="CFXRRuntime">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\CFXRRuntime.dll</HintPath>
+    </Reference>
+    <Reference Include="Coffee.UIParticle">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\Coffee.UIParticle.dll</HintPath>
+    </Reference>
+    <Reference Include="DOTween">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\DOTween.dll</HintPath>
+    </Reference>
+    <Reference Include="DOTween.Modules">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\DOTween.Modules.dll</HintPath>
+    </Reference>
+    <Reference Include="EditorAttributes">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\EditorAttributes.dll</HintPath>
+    </Reference>
+    <Reference Include="F23.StringSimilarity">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\F23.StringSimilarity.dll</HintPath>
+    </Reference>
+    <Reference Include="Fungus">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\Fungus.dll</HintPath>
+    </Reference>
+    <Reference Include="GameAssembly">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\GameAssembly.dll</HintPath>
+    </Reference>
+    <Reference Include="HSVPicker">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\HSVPicker.dll</HintPath>
+    </Reference>
+    <Reference Include="IC.AutomaticReference.Runtime">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\IC.AutomaticReference.Runtime.dll</HintPath>
+    </Reference>
+    <Reference Include="IC.AutomaticReferenceGenerator">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\IC.AutomaticReferenceGenerator.dll</HintPath>
+    </Reference>
+    <Reference Include="IC.CodeGenerator">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\IC.CodeGenerator.dll</HintPath>
+    </Reference>
+    <Reference Include="IC.Defines">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\IC.Defines.dll</HintPath>
+    </Reference>
+    <Reference Include="IC.ManagedCoroutine">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\IC.ManagedCoroutine.dll</HintPath>
+    </Reference>
+    <Reference Include="IC.NonJitFastReflection">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\IC.NonJitFastReflection.dll</HintPath>
+    </Reference>
+    <Reference Include="IC.UI">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\IC.UI.dll</HintPath>
+    </Reference>
+    <Reference Include="IC.Utility.Runtime">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\IC.Utility.Runtime.dll</HintPath>
+    </Reference>
+    <Reference Include="KinoBloom.Runtime">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\KinoBloom.Runtime.dll</HintPath>
+    </Reference>
+    <Reference Include="Live2D.Cubism">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\Live2D.Cubism.dll</HintPath>
+    </Reference>
+    <Reference Include="Melanchall.DryWetMidi">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\Melanchall.DryWetMidi.dll</HintPath>
+    </Reference>
+    <Reference Include="MelonLoader">
+      <HintPath>$(MelonLoaderNet6)\MelonLoader.dll</HintPath>
+    </Reference>
+    <Reference Include="MemInfoAssembly">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\MemInfoAssembly.dll</HintPath>
+    </Reference>
+    <Reference Include="MikeSchweitzer.WebSocket">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\MikeSchweitzer.WebSocket.dll</HintPath>
+    </Reference>
+    <Reference Include="Mono.Security">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\Mono.Security.dll</HintPath>
+    </Reference>
+    <Reference Include="mscorlib">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\mscorlib.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="NVorbis">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\NVorbis.dll</HintPath>
+    </Reference>
+    <Reference Include="RectpackAssembly">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\RectpackAssembly.dll</HintPath>
+    </Reference>
+    <Reference Include="SimpleFileBrowser.Runtime">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\SimpleFileBrowser.Runtime.dll</HintPath>
+    </Reference>
+    <Reference Include="System">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\System.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Configuration">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\System.Configuration.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Core">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\System.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Data">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\System.Data.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Drawing">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\System.Drawing.dll</HintPath>
+    </Reference>
+    <Reference Include="System.IO.Compression">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\System.IO.Compression.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\System.Numerics.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.Serialization">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\System.Runtime.Serialization.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\System.Xml.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\System.Xml.Linq.dll</HintPath>
+    </Reference>
+    <Reference Include="UiGradient">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\UiGradient.dll</HintPath>
+    </Reference>
+    <Reference Include="UniTask">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\UniTask.dll</HintPath>
+    </Reference>
+    <Reference Include="UniTask.Addressables">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\UniTask.Addressables.dll</HintPath>
+    </Reference>
+    <Reference Include="UniTask.DOTween">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\UniTask.DOTween.dll</HintPath>
+    </Reference>
+    <Reference Include="UniTask.TextMeshPro">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\UniTask.TextMeshPro.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.2D.Animation.Runtime">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\Unity.2D.Animation.Runtime.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.2D.Common.Runtime">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\Unity.2D.Common.Runtime.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.Addressables">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\Unity.Addressables.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.Burst">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\Unity.Burst.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.Burst.Unsafe">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\Unity.Burst.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.Collections">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\Unity.Collections.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.InputSystem">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\Unity.InputSystem.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.InputSystem.ForUI">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\Unity.InputSystem.ForUI.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.InternalAPIEngineBridge.001">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\Unity.InternalAPIEngineBridge.001.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.InternalAPIEngineBridge.004">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\Unity.InternalAPIEngineBridge.004.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.Localization">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\Unity.Localization.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.Mathematics">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\Unity.Mathematics.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.MemoryProfiler">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\Unity.MemoryProfiler.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.ResourceManager">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\Unity.ResourceManager.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.TextMeshPro">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\Unity.TextMeshPro.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.AccessibilityModule">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\UnityEngine.AccessibilityModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.AdaptivePerformanceModule">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\UnityEngine.AdaptivePerformanceModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.AIModule">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\UnityEngine.AIModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.AndroidJNIModule">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\UnityEngine.AndroidJNIModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.AnimationModule">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\UnityEngine.AnimationModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.AssetBundleModule">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\UnityEngine.AssetBundleModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.AudioModule">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\UnityEngine.AudioModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\UnityEngine.CoreModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.DirectorModule">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\UnityEngine.DirectorModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.GridModule">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\UnityEngine.GridModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.HierarchyCoreModule">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\UnityEngine.HierarchyCoreModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.ImageConversionModule">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\UnityEngine.ImageConversionModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.IMGUIModule">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\UnityEngine.IMGUIModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.InputForUIModule">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\UnityEngine.InputForUIModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.InputLegacyModule">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\UnityEngine.InputLegacyModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.InputModule">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\UnityEngine.InputModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.JSONSerializeModule">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\UnityEngine.JSONSerializeModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.MultiplayerModule">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\UnityEngine.MultiplayerModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.ParticleSystemModule">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\UnityEngine.ParticleSystemModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.Physics2DModule">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\UnityEngine.Physics2DModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.PhysicsModule">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\UnityEngine.PhysicsModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.PropertiesModule">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\UnityEngine.PropertiesModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.ScreenCaptureModule">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\UnityEngine.ScreenCaptureModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.SharedInternalsModule">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\UnityEngine.SharedInternalsModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.SpriteShapeModule">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\UnityEngine.SpriteShapeModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.SubsystemsModule">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\UnityEngine.SubsystemsModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.TerrainModule">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\UnityEngine.TerrainModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.TextCoreFontEngineModule">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\UnityEngine.TextCoreFontEngineModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.TextCoreTextEngineModule">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\UnityEngine.TextCoreTextEngineModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.TextRenderingModule">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\UnityEngine.TextRenderingModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.TilemapModule">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\UnityEngine.TilemapModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.UI">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\UnityEngine.UI.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.UIElementsModule">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\UnityEngine.UIElementsModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.UIModule">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\UnityEngine.UIModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.UnityAnalyticsCommonModule">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\UnityEngine.UnityAnalyticsCommonModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.UnityAnalyticsModule">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\UnityEngine.UnityAnalyticsModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.UnityConsentModule">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\UnityEngine.UnityConsentModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.UnityWebRequestAssetBundleModule">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\UnityEngine.UnityWebRequestAssetBundleModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.UnityWebRequestModule">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\UnityEngine.UnityWebRequestModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.VFXModule">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\UnityEngine.VFXModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.VideoModule">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\UnityEngine.VideoModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.VRModule">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\UnityEngine.VRModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.XRModule">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\UnityEngine.XRModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityUIExtensions">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\UnityUIExtensions.dll</HintPath>
+    </Reference>
+    <Reference Include="ZalgoAssembly">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\ZalgoAssembly.dll</HintPath>
+    </Reference>
+    <Reference Include="__Generated">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\__Generated.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+  <!-- MDRG Il2Cpp assemblies -->
+  <ItemGroup>
+    <Reference Include="UnityEngine">
+      <HintPath>..\Cpp2IL\Cpp2IL\bin\Debug\net10.0\cpp2il_out\UnityEngine.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="DiscordRichPresence" Version="1.6.1.70" />
+    <PackageReference Include="LavaGang.MelonLoader" Version="0.7.2" />
+  </ItemGroup>
+
+  <Target Name="DeployMod" AfterTargets="Build">
+    <Delete Files="$(ModsDir)\$(TargetFileName)" ContinueOnError="true" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ModsDir)" />
+    <Message Importance="high" Text="Deployed $(TargetFileName) to $(ModsDir)" />
+  </Target>
+
+</Project>
